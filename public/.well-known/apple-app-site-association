@@ -1,0 +1,26 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "3SZ8L4V7T5.app.vout.wallet",
+          "3SZ8L4V7T5.app.vout.wallet.alpha",
+          "3SZ8L4V7T5.app.vout.wallet.testnet"
+        ],
+        "components": [
+          {
+            "/": "/invite/*",
+            "comment": "VOUT referral invitations"
+          },
+          {
+            "/": "/g/*",
+            "comment": "VOUT group invitations"
+          },
+          {
+            "/": "/r/*"
+          }
+        ]
+      }
+    ]
+  }
+}

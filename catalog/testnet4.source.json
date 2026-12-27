@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "network": "testnet4",
+  "epoch": 1,
+  "issuedAt": "2026-08-31T00:00:00.000Z",
+  "expiresAt": "2027-08-31T00:00:00.000Z",
+  "assets": [
+    {
+      "contractId": "contract:DQ4S9tk8-Wxv0AF0-PhIpZ~u-isxOrfc-VqfeAvM-_57yxjs",
+      "ticker": "V12T",
+      "name": "VOUT RGB v0.12 Test Asset",
+      "precision": 2,
+      "source": "vout",
+      "compatibility": "vout-tested"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+/zh/privacy/   /privacy/  301
+/zh/terms/     /terms/    301
+/zh/support/   /support/  301
+/zh/*          /          301
+/invite/:code  /invite/  200
+/g/:code       /invite/  200
+/r/:id         /redpacket/  200

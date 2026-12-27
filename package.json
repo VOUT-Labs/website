@@ -1,0 +1,24 @@
+{
+  "name": "@vout/public-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0 <23"
+  },
+  "scripts": {
+    "predev": "node prepare-public.mjs",
+    "dev": "next dev",
+    "prebuild": "node prepare-public.mjs",
+    "build": "next build",
+    "catalog:generate-key": "node generate-catalog-key.mjs",
+    "catalog:sign": "node sign-catalogs.mjs",
+    "pretest": "npm run build",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "next": "16.3.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  }
+}

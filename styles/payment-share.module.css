@@ -1,0 +1,17 @@
+.manualCopy {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+
+.manualCopy textarea {
+  width: 100%;
+  padding: 16px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}

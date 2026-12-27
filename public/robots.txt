@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /invite/
+Disallow: /g/
+
+Sitemap: https://vout.app/sitemap.xml
