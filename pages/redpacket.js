@@ -231,8 +231,11 @@ export default function RedPacket({ shareZh = false, ...props }) {
       path={shareZh ? "/redpacket/zh/" : "/redpacket/"} locale={shareZh ? "zh_CN" : "en_US"}
       alternates={{ en: "https://vout.app/redpacket/", zh: "https://vout.app/redpacket/zh/" }}
       description={shareZh ? "点开抢红包，在 VOUT 中收下。" : "Open the envelope and collect your share in VOUT."}
-      image={shareZh ? "https://vout.app/assets/red-packet.jpg" : "https://vout.app/assets/red-packet-en.jpg"}
-      largeImage={{ width: 1200, height: 630, alt: shareZh ? "VOUT 金封红包" : "VOUT red envelope with a gold seal" }} />
+      image={{
+        url: shareZh ? "https://vout.app/assets/red-packet.jpg" : "https://vout.app/assets/red-packet-en.jpg",
+        width: 1200, height: 630, type: "image/jpeg",
+        alt: shareZh ? "VOUT 金封红包" : "VOUT red envelope with a gold seal",
+      }} />
     <Head>
       {page && <title>{`${words.title[page.zh ? 0 : 1]} · VOUT`}</title>}
       <meta name="referrer" content="no-referrer" />

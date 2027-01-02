@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { APP_STORE_URL, configuredDownloads } from "../lib/download-url.js";
+import { APP_STORE_URL, GOOGLE_PLAY_URL, configuredDownloads } from "../lib/download-url.js";
 import { invitationFromPath } from "../lib/invitation.js";
 import { onRequest } from "../functions/r/[id].js";
 
@@ -71,11 +71,40 @@ test("the static export contains the complete public surface", () => {
   assert.equal(existsSync(path.join(output, "zh")), false);
 });
 
+test("search and link previews describe VOUT, with the share image and structured data", () => {
+  const home = read("index.html");
+  assert.match(home, /<meta property="og:image" content="https:\/\/vout\.app\/assets\/vout-share\.jpg"[^>]*\/>/);
+  assert.match(home, /<meta property="og:image:width" content="1200"[^>]*\/>/);
+  assert.match(home, /<meta property="og:image:height" content="600"[^>]*\/>/);
+  assert.match(home, /<meta name="twitter:card" content="summary_large_image"[^>]*\/>/);
+  assert.match(home, /<meta name="twitter:site" content="@voutwallet"[^>]*\/>/);
+  assert.match(home, /<meta name="twitter:image" content="https:\/\/vout\.app\/assets\/vout-share\.jpg"[^>]*\/>/);
+  assert.match(home, /<link rel="canonical" href="https:\/\/vout\.app\/"[^>]*\/>/);
+
+  const block = home.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s);
+  assert.ok(block, "the home page carries schema.org data");
+  const graph = JSON.parse(block[1])["@graph"];
+  const byType = Object.fromEntries(graph.map((node) => [node["@type"], node]));
+  assert.equal(byType.WebSite.name, "VOUT");
+  assert.equal(byType.WebSite.url, "https://vout.app/");
+  assert.equal(byType.Organization.logo.url, "https://vout.app/assets/vout-mark.png");
+  assert.deepEqual(byType.Organization.sameAs, ["https://x.com/voutwallet", "https://t.me/voutwallet"]);
+  assert.deepEqual(byType.MobileApplication.sameAs, [APP_STORE_URL, GOOGLE_PLAY_URL]);
+  assert.equal(byType.MobileApplication.offers.price, "0");
+  assert.equal(byType.MobileApplication.aggregateRating, undefined, "no ratings the page cannot back");
+
+  // The invitation page keeps its small logo card.
+  const invite = read("invite/index.html");
+  assert.match(invite, /<meta name="twitter:card" content="summary"[^>]*\/>/);
+  assert.doesNotMatch(invite, /application\/ld\+json/);
+});
+
 test("public assets and locally hosted design fonts survive the export", () => {
   for (const asset of [
     "apple-touch-icon.png",
     "vout-mark.png",
     "vout-mark-192.png",
+    "vout-share.jpg",
     "vout-home-testnet4.png",
     "vout-rgb-receive-testnet4.png",
     "vout-rgb-received-testnet4.png",
@@ -161,6 +190,7 @@ test("general download entries use the download section while invitations retain
   const downloads = configuredDownloads();
   assert.match(home, /id="download"/);
   assert.ok(home.includes(`href="${APP_STORE_URL}"`));
+  assert.ok(home.includes(`href="${GOOGLE_PLAY_URL}"`));
 
   for (const channel of ["testflight", "apk"]) {
     if (downloads[channel]) {
@@ -169,12 +199,11 @@ test("general download entries use the download section while invitations retain
     }
   }
   const coming = Array.from(home.matchAll(/<div[^>]+aria-disabled="true"[^>]*>(.*?)<\/div>/g), match => match[1]);
-  assert.equal(coming.length, downloads.apk ? 1 : 2);
+  assert.equal(coming.length, downloads.apk ? 0 : 1);
   if (!downloads.apk) {
     assert.ok(coming.some(row => row.includes("APK") && row.includes("ANDROID · DIRECT DOWNLOAD") && row.includes("COMING SOON")));
   }
-  assert.ok(coming.some(row => row.includes("Google Play") && row.includes("COMING SOON")));
-  assert.doesNotMatch(home, /href="#"|href="https:\/\/play\.google\.com/);
+  assert.doesNotMatch(home, /href="#"/);
   for (const page of ["support", "pay", "privacy", "terms"]) {
     assert.match(read(`${page}/index.html`), /href="\/#download"/);
   }

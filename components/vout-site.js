@@ -476,7 +476,7 @@ export default function VoutSite({ downloads }) {
               { name: "App Store", label: "iPHONE · iOS", href: downloads.appStore },
               ...(downloads.testflight ? [{ name: "TestFlight", label: "iOS BETA", href: downloads.testflight }] : []),
               { name: "APK", label: "ANDROID · DIRECT DOWNLOAD", href: downloads.apk },
-              { name: "Google Play", label: "ANDROID" },
+              { name: "Google Play", label: "ANDROID", href: downloads.googlePlay },
             ].map(({ name, label, href }) => {
               const Tag = href ? "a" : "div";
               return (

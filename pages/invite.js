@@ -46,7 +46,13 @@ export default function Invite({ downloads }) {
         title={`${title} — VOUT`}
         description="Open a VOUT invitation."
         path="/invite/"
-        image="https://go.vout.app/assets/vout-mark.png"
+        image={{
+          url: "https://go.vout.app/assets/vout-mark.png",
+          width: 512,
+          height: 512,
+          type: "image/png",
+          alt: "The VOUT logo",
+        }}
       />
       <main className="invite-shell">
         <section className="invite-card" aria-labelledby="invite-title">
